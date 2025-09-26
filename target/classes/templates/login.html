@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -9,14 +9,225 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap"
         rel="stylesheet">
     <style>
-        * {
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
-
+    
+		    /* Estilos mejorados para SweetAlert2 - Tema Verde Esmeralda */
+		
+		* {
+		  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		}
+		
+		/* Popup principal */
+		.swal2-popup {
+		  border-radius: 20px !important;
+		  box-shadow: 0 30px 60px rgba(4, 116, 85, 0.15), 
+		              0 10px 30px rgba(0, 0, 0, 0.1) !important;
+		  border: 1px solid rgba(4, 116, 85, 0.1) !important;
+		  backdrop-filter: blur(10px) !important;
+		  background: rgba(255, 255, 255, 0.95) !important;
+		}
+		
+		/* Modo oscuro */
+		.swal2-popup.swal2-dark {
+		  background: rgba(15, 23, 42, 0.95) !important;
+		  border: 1px solid rgba(4, 116, 85, 0.3) !important;
+		  color: #f1f5f9 !important;
+		}
+		
+		/* Título */
+		.swal2-title {
+		  color: rgb(4, 116, 85) !important;
+		  font-weight: 700 !important;
+		  font-size: 1.75rem !important;
+		  margin-bottom: 1rem !important;
+		}
+		
+		/* Contenido */
+		.swal2-html-container {
+		  color: #374151 !important;
+		  font-size: 1rem !important;
+		  line-height: 1.6 !important;
+		}
+		
+		.swal2-dark .swal2-html-container {
+		  color: #cbd5e1 !important;
+		}
+		
+		/* Botones */
+		.swal2-actions {
+		  gap: 12px !important;
+		  margin-top: 2rem !important;
+		}
+		
+		.swal2-confirm {
+		  background: linear-gradient(135deg, rgb(4, 116, 85), rgb(6, 148, 109)) !important;
+		  border: none !important;
+		  border-radius: 12px !important;
+		  padding: 12px 24px !important;
+		  font-weight: 600 !important;
+		  font-size: 0.95rem !important;
+		  box-shadow: 0 4px 15px rgba(4, 116, 85, 0.3) !important;
+		  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+		}
+		
+		.swal2-confirm:hover {
+		  background: linear-gradient(135deg, rgb(6, 148, 109), rgb(4, 116, 85)) !important;
+		  transform: translateY(-2px) !important;
+		  box-shadow: 0 8px 25px rgba(4, 116, 85, 0.4) !important;
+		}
+		
+		.swal2-cancel {
+		  background: transparent !important;
+		  border: 2px solid #e5e7eb !important;
+		  color: #6b7280 !important;
+		  border-radius: 12px !important;
+		  padding: 10px 24px !important;
+		  font-weight: 600 !important;
+		  font-size: 0.95rem !important;
+		  transition: all 0.3s ease !important;
+		}
+		
+		.swal2-cancel:hover {
+		  background: #f9fafb !important;
+		  border-color: #d1d5db !important;
+		  color: #374151 !important;
+		  transform: translateY(-1px) !important;
+		}
+		
+		.swal2-dark .swal2-cancel {
+		  border-color: #475569 !important;
+		  color: #94a3b8 !important;
+		}
+		
+		.swal2-dark .swal2-cancel:hover {
+		  background: rgba(71, 85, 105, 0.1) !important;
+		  border-color: #64748b !important;
+		}
+		
+		/* Iconos de estado */
+		.swal2-success {
+		  border-color: rgb(4, 116, 85) !important;
+		}
+		
+		.swal2-success .swal2-success-ring {
+		  border-color: rgba(4, 116, 85, 0.3) !important;
+		}
+		
+		.swal2-success .swal2-success-fix {
+		  background-color: rgb(4, 116, 85) !important;
+		}
+		
+		.swal2-success [class^='swal2-success-line'] {
+		  background-color: rgb(4, 116, 85) !important;
+		}
+		
+		.swal2-error {
+		  border-color: #dc2626 !important;
+		}
+		
+		.swal2-warning {
+		  border-color: #f59e0b !important;
+		  color: #f59e0b !important;
+		}
+		
+		.swal2-info {
+		  border-color: rgb(4, 116, 85) !important;
+		  color: rgb(4, 116, 85) !important;
+		}
+		
+		/* Input fields */
+		.swal2-input {
+		  border: 2px solid #e5e7eb !important;
+		  border-radius: 10px !important;
+		  padding: 12px 16px !important;
+		  font-size: 1rem !important;
+		  transition: all 0.3s ease !important;
+		  background: #ffffff !important;
+		}
+		
+		.swal2-input:focus {
+		  border-color: rgb(4, 116, 85) !important;
+		  box-shadow: 0 0 0 3px rgba(4, 116, 85, 0.1) !important;
+		  outline: none !important;
+		}
+		
+		.swal2-dark .swal2-input {
+		  background: #1e293b !important;
+		  border-color: #475569 !important;
+		  color: #f1f5f9 !important;
+		}
+		
+		/* Checkbox y radio */
+		.swal2-checkbox input,
+		.swal2-radio input {
+		  accent-color: rgb(4, 116, 85) !important;
+		}
+		
+		/* Loader */
+		.swal2-loader {
+		  border-color: rgba(4, 116, 85, 0.2) !important;
+		  border-left-color: rgb(4, 116, 85) !important;
+		}
+		
+		/* Overlay/backdrop */
+		.swal2-backdrop-show {
+		  background: rgba(4, 116, 85, 0.4) !important;
+		  backdrop-filter: blur(8px) !important;
+		}
+		
+		/* Progress bar */
+		.swal2-timer-progress-bar {
+		  background: rgb(4, 116, 85) !important;
+		}
+		
+		/* Close button */
+		.swal2-close {
+		  color: #6b7280 !important;
+		  font-size: 2rem !important;
+		  font-weight: 300 !important;
+		  transition: all 0.3s ease !important;
+		}
+		
+		.swal2-close:hover {
+		  color: rgb(4, 116, 85) !important;
+		  transform: scale(1.1) !important;
+		}
+		
+		/* Animaciones personalizadas */
+		.swal2-show {
+		  animation: swal2-show 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+		}
+		
+		.swal2-hide {
+		  animation: swal2-hide 0.3s cubic-bezier(0.55, 0.055, 0.675, 0.19) !important;
+		}
+		
+		@keyframes swal2-show {
+		  0% {
+		    opacity: 0;
+		    transform: scale(0.8) translateY(30px);
+		  }
+		  100% {
+		    opacity: 1;
+		    transform: scale(1) translateY(0);
+		  }
+		}
+		
+		@keyframes swal2-hide {
+		  0% {
+		    opacity: 1;
+		    transform: scale(1) translateY(0);
+		  }
+		  100% {
+		    opacity: 0;
+		    transform: scale(0.9) translateY(-20px);
+		  }
+		}
         .hero-gradient {
             background: linear-gradient(135deg, #064e3b 0%, #065f46 25%, #047857 50%, #059669 75%, #10b981 100%);
             background-size: 400% 400%;
@@ -325,6 +536,7 @@
 </head>
 
 <body class="hero-gradient min-h-screen">
+
     <div class="floating-shapes"></div>
     
     <!-- Header - Cambiado a blanco -->
@@ -354,47 +566,29 @@
                 <div class="glass-morphism rounded-3xl p-8 form-container">
                     <!-- Header con imagen -->
                     <div class="text-center mb-8">
-                        <!-- CAMBIA ESTA RUTA POR TU LOGO DE LOGIN -->
-                        <img src="/images/removestay.png" alt="Login" class="form-logo mx-auto mb-4">
+                        <img src="/img/removestay.png" alt="Login" class="form-logo mx-auto mb-4">
                         <h1 class="text-3xl font-bold text-gray-900 mb-2">Bienvenido de vuelta</h1>
                         <p class="text-gray-600">Ingresa a tu cuenta para continuar</p>
                     </div>
-
-                    <form onsubmit="handleLogin(event)" class="space-y-6">
-                        <!-- Email -->
-                        <div class="input-wrapper">
-                            <input type="email" id="loginEmail" class="input-field" placeholder=" " required>
-                            <label class="input-label">Correo electrónico</label>
-                            <i class="fas fa-envelope input-icon"></i>
-                        </div>
-
-                        <!-- Password -->
-                        <div class="input-wrapper">
-                            <input type="password" id="loginPassword" class="input-field" placeholder=" " required>
-                            <label class="input-label">Contraseña</label>
-                            <i class="fas fa-lock input-icon"></i>
-                            <button type="button" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600" onclick="togglePassword('loginPassword', this)">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </div>
-
-                        <!-- Remember & Forgot -->
-                        <div class="flex items-center justify-between">
-                            <label class="flex items-center space-x-3 cursor-pointer">
-                                <input type="checkbox" class="checkbox-custom">
-                                <span class="text-sm text-gray-600">Mantener sesión iniciada</span>
-                            </label>
-                            <a href="#" class="text-sm text-emerald-600 hover:text-emerald-700 font-semibold">
-                                ¿Olvidaste tu contraseña?
-                            </a>
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit" class="btn-primary">
-                            <span class="relative z-10">Iniciar Sesión</span>
-                        </button>
-                    </form>
-
+						<!-- Formulario de LOGIN -->
+						<form th:action="@{/auth/login}" method="post" class="space-y-6">
+										 <!-- Mensajes específicos del login -->
+							<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+						    
+						    <div class="input-wrapper">
+						        <input type="email" name="username" class="input-field" placeholder=" " required>
+						        <label class="input-label">Correo electrónico</label>
+						        <i class="fas fa-envelope input-icon"></i>
+						    </div>
+						    
+						    <div class="input-wrapper">
+						        <input type="password" name="password" class="input-field" placeholder=" " required>
+						        <label class="input-label">Contraseña</label>
+						        <i class="fas fa-lock input-icon"></i>
+						    </div>
+						    
+						    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+						</form>
                     <!-- Divider -->
                     <div class="divider">
                         <span>O continúa con</span>
@@ -436,80 +630,47 @@
                 <div class="glass-morphism rounded-3xl p-8 form-container">
                     <!-- Header con imagen -->
                     <div class="text-center mb-8">
-                        <!-- CAMBIA ESTA RUTA POR TU LOGO DE REGISTRO -->
-                        <img src="/images/removestay.png" alt="Registro" class="form-logo mx-auto mb-4">
+                        <img src="/img/removestay.png" alt="Registro" class="form-logo mx-auto mb-4">
                         <h1 class="text-3xl font-bold text-gray-900 mb-2">Crear cuenta</h1>
                         <p class="text-gray-600">Únete a miles de usuarios que confían en StayGo</p>
                     </div>
-
-                    <form onsubmit="handleRegister(event)" class="space-y-6">
-                        <!-- Name Fields -->
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="input-wrapper">
-                                <input type="text" id="firstName" class="input-field" placeholder=" " required>
-                                <label class="input-label">Nombre</label>
-                                <i class="fas fa-user input-icon"></i>
-                            </div>
-                            <div class="input-wrapper">
-                                <input type="text" id="lastName" class="input-field" placeholder=" " required>
-                                <label class="input-label">Apellido</label>
-                                <i class="fas fa-user input-icon"></i>
-                            </div>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="input-wrapper">
-                            <input type="email" id="registerEmail" class="input-field" placeholder=" " required>
-                            <label class="input-label">Correo electrónico</label>
-                            <i class="fas fa-envelope input-icon"></i>
-                        </div>
-
-                        <!-- Phone -->
-                        <div class="input-wrapper">
-                            <input type="tel" id="phone" class="input-field" placeholder=" " required>
-                            <label class="input-label">Número de teléfono</label>
-                            <i class="fas fa-phone input-icon"></i>
-                        </div>
-
-                        <!-- Password -->
-                        <div class="input-wrapper">
-                            <input type="password" id="registerPassword" class="input-field" placeholder=" " required oninput="checkPasswordStrength(this.value)">
-                            <label class="input-label">Contraseña</label>
-                            <i class="fas fa-lock input-icon"></i>
-                            <button type="button" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600" onclick="togglePassword('registerPassword', this)">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <div class="password-strength">
-                                <div class="strength-bar" id="strength1"></div>
-                                <div class="strength-bar" id="strength2"></div>
-                                <div class="strength-bar" id="strength3"></div>
-                                <div class="strength-bar" id="strength4"></div>
-                            </div>
-                            <p class="text-xs text-gray-500 mt-2" id="strengthText">Usa al menos 8 caracteres con letras, números y símbolos</p>
-                        </div>
-
-                        <!-- Confirm Password -->
-                        <div class="input-wrapper">
-                            <input type="password" id="confirmPassword" class="input-field" placeholder=" " required>
-                            <label class="input-label">Confirmar contraseña</label>
-                            <i class="fas fa-lock input-icon"></i>
-                        </div>
-
-                        <!-- Terms -->
-                        <div class="flex items-start space-x-3">
-                            <input type="checkbox" id="termsAccept" class="checkbox-custom mt-1" required>
-                            <label for="termsAccept" class="text-sm text-gray-600 cursor-pointer">
-                                Acepto los <a href="#" class="text-emerald-600 hover:text-emerald-700 font-semibold">Términos de Servicio</a> 
-                                y la <a href="#" class="text-emerald-600 hover:text-emerald-700 font-semibold">Política de Privacidad</a>
-                            </label>
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit" class="btn-primary">
-                            <span class="relative z-10">Crear cuenta gratuita</span>
-                        </button>
-                    </form>
-
+			
+			<!-- Formulario de REGISTRO -->
+			<form th:action="@{/auth/register}" method="post" th:object="${usuario}" class="space-y-6">
+			    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+			    
+			    <div class="input-wrapper">
+			        <input type="text" th:field="*{nombre}" class="input-field" placeholder=" " required>
+			        <label class="input-label">Nombre Completo</label>
+			        <i class="fas fa-user input-icon"></i>
+			    </div>
+			    
+			    <div class="input-wrapper">
+			        <input type="email" th:field="*{email}" class="input-field" placeholder=" " required>
+			        <label class="input-label">Correo electrónico</label>
+			        <i class="fas fa-envelope input-icon"></i>
+			    </div>
+			    
+			    <div class="input-wrapper">
+			        <input type="tel" th:field="*{telefono}" class="input-field" placeholder=" " required>
+			        <label class="input-label">Teléfono</label>
+			        <i class="fas fa-phone input-icon"></i>
+			    </div>
+			    
+			    <div class="input-wrapper">
+			        <input type="password" th:field="*{password}" class="input-field" placeholder=" " required>
+			        <label class="input-label">Contraseña</label>
+			        <i class="fas fa-lock input-icon"></i>
+			    </div>
+			    
+			    <div class="input-wrapper">
+			        <input type="password" name="confirmPassword" class="input-field" placeholder=" " required>
+			        <label class="input-label">Confirmar Contraseña</label>
+			        <i class="fas fa-lock input-icon"></i>
+			    </div>
+			    
+			    <button type="submit" class="btn-primary">Crear cuenta</button>
+			</form>
                     <!-- Divider -->
                     <div class="divider">
                         <span>O regístrate con</span>
@@ -568,22 +729,335 @@
             <button onclick="closeModal('successModal')" class="btn-primary">Continuar</button>
         </div>
     </div>
+    <!-- SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+		<script>
+		//Funciones mejoradas para SweetAlert2 con mejor posicionamiento
+		
+		//Toast mejorado con mejor posicionamiento
+		function showToast(message, type = 'success', duration = 4000) {
+		const Toast = Swal.mixin({
+		 toast: true,
+		 position: 'top-end',
+		 showConfirmButton: false,
+		 timer: duration,
+		 timerProgressBar: true,
+		 customClass: {
+		   popup: 'swal2-toast-custom'
+		 },
+		 didOpen: (toast) => {
+		   toast.addEventListener('mouseenter', Swal.stopTimer)
+		   toast.addEventListener('mouseleave', Swal.resumeTimer)
+		 }
+		});
+		
+		const config = {
+		 success: {
+		   icon: 'success',
+		   title: message,
+		 },
+		 error: {
+		   icon: 'error', 
+		   title: message,
+		 },
+		 warning: {
+		   icon: 'warning',
+		   title: message,
+		 },
+		 info: {
+		   icon: 'info',
+		   title: message,
+		 }
+		};
+		
+		return Toast.fire(config[type] || config.info);
+		}
+		
+		//Alerta modal mejorada
+		function showAlert(title, text, type = 'success') {
+		const config = {
+		 success: {
+		   icon: 'success',
+		   confirmButtonText: 'Perfecto',
+		   confirmButtonColor: '#047455',
+		 },
+		 error: {
+		   icon: 'error',
+		   confirmButtonText: 'Entendido',
+		   confirmButtonColor: '#dc2626',
+		 },
+		 warning: {
+		   icon: 'warning', 
+		   confirmButtonText: 'De acuerdo',
+		   confirmButtonColor: '#d97706',
+		 },
+		 info: {
+		   icon: 'info',
+		   confirmButtonText: 'Continuar',
+		   confirmButtonColor: '#047455',
+		 }
+		};
+		
+		const settings = config[type] || config.info;
+		
+		return Swal.fire({
+		 title: title,
+		 text: text,
+		 icon: settings.icon,
+		 confirmButtonText: settings.confirmButtonText,
+		 confirmButtonColor: settings.confirmButtonColor,
+		 customClass: {
+		   popup: 'swal2-popup-custom',
+		   title: 'swal2-title-custom',
+		   content: 'swal2-content-custom'
+		 },
+		 showClass: {
+		   popup: 'animate__animated animate__zoomIn animate__faster'
+		 },
+		 hideClass: {
+		   popup: 'animate__animated animate__zoomOut animate__faster'
+		 }
+		});
+		}
+		
+		//Confirmación mejorada
+		function showConfirmation(title, text, confirmText = 'Confirmar', cancelText = 'Cancelar') {
+		return Swal.fire({
+		 title: title,
+		 text: text,
+		 icon: 'question',
+		 showCancelButton: true,
+		 confirmButtonColor: '#047455',
+		 cancelButtonColor: '#6b7280',
+		 confirmButtonText: confirmText,
+		 cancelButtonText: cancelText,
+		 customClass: {
+		   popup: 'swal2-popup-custom',
+		   title: 'swal2-title-custom',
+		   content: 'swal2-content-custom'
+		 },
+		 showClass: {
+		   popup: 'animate__animated animate__pulse animate__faster'
+		 },
+		 hideClass: {
+		   popup: 'animate__animated animate__fadeOut animate__faster'
+		 }
+		});
+		}
+		
+		//Loading mejorado
+		function showLoading(title = 'Procesando...', text = 'Por favor espera un momento') {
+		return Swal.fire({
+		 title: title,
+		 text: text,
+		 allowOutsideClick: false,
+		 allowEscapeKey: false,
+		 showConfirmButton: false,
+		 customClass: {
+		   popup: 'swal2-popup-custom'
+		 },
+		 didOpen: () => {
+		   Swal.showLoading();
+		 }
+		});
+		}
+		
+		//Input mejorado
+		function showInput(title, inputPlaceholder, inputType = 'text') {
+		return Swal.fire({
+		 title: title,
+		 input: inputType,
+		 inputPlaceholder: inputPlaceholder,
+		 showCancelButton: true,
+		 confirmButtonColor: '#047455',
+		 cancelButtonColor: '#6b7280',
+		 confirmButtonText: 'Aceptar',
+		 cancelButtonText: 'Cancelar',
+		 customClass: {
+		   popup: 'swal2-popup-custom',
+		   input: 'swal2-input-custom'
+		 },
+		 inputValidator: (value) => {
+		   if (!value) {
+		     return 'Este campo es requerido'
+		   }
+		 }
+		});
+		}
+		
+		//Función específica para el contexto de StayGo
+		function showStayGoToast(message, type = 'success') {
+		const icons = {
+		 success: '✅',
+		 error: '❌', 
+		 warning: '⚠️',
+		 info: 'ℹ️'
+		};
+		
+		return showToast(`${icons[type]} ${message}`, type);
+		}
+		
+		//Notificación de autenticación
+		function showAuthNotification(message, type) {
+		const messages = {
+		 loginSuccess: '¡Bienvenido de vuelta a StayGo!',
+		 loginError: 'Credenciales incorrectas. Inténtalo de nuevo.',
+		 registerSuccess: '¡Cuenta creada exitosamente! Revisa tu email.',
+		 registerError: 'Error al crear la cuenta. Inténtalo de nuevo.',
+		 logoutSuccess: 'Sesión cerrada correctamente. ¡Hasta pronto!',
+		 socialLoginSuccess: '¡Conectado exitosamente!',
+		 socialLoginError: 'Error al conectar. Inténtalo de nuevo.'
+		};
+		
+		const finalMessage = messages[message] || message;
+		return showStayGoToast(finalMessage, type);
+		}
+		
+		//Función para mostrar errores de validación
+		function showValidationError(field, message) {
+		const fieldMessages = {
+		 email: 'Por favor ingresa un email válido',
+		 password: 'La contraseña debe tener al menos 8 caracteres',
+		 confirmPassword: 'Las contraseñas no coinciden',
+		 phone: 'Ingresa un número de teléfono válido',
+		 terms: 'Debes aceptar los términos y condiciones'
+		};
+		
+		const finalMessage = fieldMessages[field] || message;
+		return showToast(finalMessage, 'warning', 3000);
+		}
+		
+		//Función para operaciones exitosas
+		function showOperationSuccess(operation) {
+		const operations = {
+		 save: '¡Guardado exitosamente!',
+		 update: '¡Actualizado correctamente!',
+		 delete: '¡Eliminado exitosamente!',
+		 send: '¡Enviado correctamente!',
+		 upload: '¡Archivo subido exitosamente!'
+		};
+		
+		const message = operations[operation] || '¡Operación completada!';
+		return showStayGoToast(message, 'success');
+		}
+		
+		//Inicialización automática para elementos del DOM
+		document.addEventListener('DOMContentLoaded', function() {
+	    const urlParams = new URLSearchParams(window.location.search);
+	    
+	    // Manejar errores (tanto de login como de registro)
+	    if (urlParams.has('error')) {
+	        let errorMessage = 'Usuario o contraseña incorrectos';
+	        
+	        const errorType = urlParams.get('error');
+	        switch(errorType) {
+	            case 'email_exists':
+	                errorMessage = 'El email ya está registrado';
+	                break;
+	            case 'password_mismatch':
+	                errorMessage = 'Las contraseñas no coinciden';
+	                break;
+	            case 'password_length':
+	                errorMessage = 'La contraseña debe tener al menos 6 caracteres';
+	                break;
+	            case 'general_error':
+	                errorMessage = 'Error al crear la cuenta. Inténtalo de nuevo.';
+	                break;
+	            case 'true': // ← Spring Security usa "true" como valor
+	                errorMessage = 'Usuario o contraseña incorrectos';
+	                break;
+	            default:
+	                errorMessage = 'Error de autenticación';
+	                break;
+	        }
+	        
+	        Swal.fire({
+	            title: 'Error de autenticación',
+	            text: errorMessage,
+	            icon: 'error',
+	            confirmButtonText: 'Intentar nuevamente'
+	        });
+	    }
+	    
+	    // Manejar éxito de registro
+	    if (urlParams.has('success')) {
+	        Swal.fire({
+	            title: '¡Registro exitoso!',
+	            text: 'Tu cuenta ha sido creada correctamente',
+	            icon: 'success',
+	            confirmButtonText: 'Iniciar sesión'
+	        }).then(() => {
+	            switchToLogin();
+	        });
+	    }
+	    
+	    // Manejar logout
+	    if (urlParams.has('logout')) {
+	        Swal.fire({
+	            title: 'Sesión cerrada',
+	            text: 'Has cerrado sesión correctamente',
+	            icon: 'info',
+	            confirmButtonText: 'Aceptar'
+	        });
+	    }
+	});
+	
+	// Agrega estas nuevas funciones al final:
+	function showFormError(message) {
+	    Swal.fire({
+	        title: 'Error de validación',
+	        text: message,
+	        icon: 'warning',
+	        confirmButtonText: 'Entendido',
+	        customClass: {
+	            popup: 'swal2-popup-custom'
+	        }
+	    });
+	}
+	
+	function showFormSuccess(message, redirectUrl = null) {
+	    Swal.fire({
+	        title: '¡Éxito!',
+	        text: message,
+	        icon: 'success',
+	        confirmButtonText: 'Continuar',
+	        customClass: {
+	            popup: 'swal2-popup-custom'
+	        }
+	    }).then((result) => {
+	        if (redirectUrl) {
+	            window.location.href = redirectUrl;
+	        }
+	    });
+	}
+			
+		//Exportar funciones para uso global
+		window.showToast = showToast;
+		window.showAlert = showAlert;
+		window.showConfirmation = showConfirmation;
+		window.showLoading = showLoading;
+		window.showInput = showInput;
+		window.showStayGoToast = showStayGoToast;
+		window.showAuthNotification = showAuthNotification;
+		window.showValidationError = showValidationError;
+		window.showOperationSuccess = showOperationSuccess;
+		</script>
 
     <script>
-        // Form switching
-        function switchToRegister() {
-            document.getElementById('loginForm').classList.remove('active');
-            setTimeout(() => {
-                document.getElementById('registerForm').classList.add('active');
-            }, 300);
-        }
+    function switchToLogin() {
+        document.getElementById("registerForm").classList.remove("active");
+        setTimeout(() => {
+            document.getElementById("loginForm").classList.add("active");
+        }, 300);
+    }
 
-        function switchToLogin() {
-            document.getElementById('registerForm').classList.remove('active');
-            setTimeout(() => {
-                document.getElementById('loginForm').classList.add('active');
-            }, 300);
-        }
+    function switchToRegister() {
+        document.getElementById("loginForm").classList.remove("active");
+        setTimeout(() => {
+            document.getElementById("registerForm").classList.add("active");
+        }, 300);
+    }
 
         // Password visibility toggle
         function togglePassword(inputId, button) {
@@ -861,6 +1335,31 @@
             }
         });
     </script>
+    <script>
+// Validación del formulario de registro
+document.addEventListener('DOMContentLoaded', function() {
+    const registerForm = document.querySelector('form[th\\:action="@{/auth/register}"]');
+    
+    if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+            const password = document.querySelector('input[th\\:field="*{password}"]').value;
+            const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                showFormError('Las contraseñas no coinciden');
+                return false;
+            }
+            
+            if (password.length < 8) {
+                e.preventDefault();
+                showFormError('La contraseña debe tener al menos 8 caracteres');
+                return false;
+            }
+        });
+    }
+});
+</script>
 </body>
 
 </html>
